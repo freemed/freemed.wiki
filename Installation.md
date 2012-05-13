@@ -1,0 +1,188 @@
+This installation procedure documentation assumes intended installation of the 0.8.x and 0.9.x series of FreeMED on Debian "testing", and assumes a working base install of the Debian "testing" distribution.
+
+## Lock down access to RSA/DSA keys
+
+ * SSH into the box as a normal user, then use sudo to do the following:
+ * Lock down access by SSH to only work via RSA/DSA key, by setting the following lines in /etc/ssh/sshd_config:
+```
+RSAAuthentication yes
+PasswordAuthentication no
+```
+ * Reload the sshd server configuration by issuing:
+```
+sudo killall -HUP sshd
+```
+
+## Install Debian packages for FreeMED
+
+ * Get basic FreeMED dependencies
+```
+apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
+        apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
+        djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
+        cupsys cupsys-client gs-common php5-cgi php5-gd php5-curl \
+        xpdf-utils bzip2 pdfjam php5-cli gs dcmtk gettext \
+        texinfo openjdk-6-jdk ant msttcorefonts
+
+##### Remove Suhosin -- if you don't do this, don't complain that stuff breaks ...
+apt-get remove php5-suhosin
+
+cd /usr/share/
+##### For FreeMED 0.8.x
+svn co http://svn.freemedsoftware.org/freemed/branches/0.8.x freemed
+##### For FreeMED 0.9.x
+svn co http://svn.freemedsoftware.org/freemed/trunk freemed
+##### Common installation procedure continues
+svn co http://svn.freemedsoftware.org/remitt/trunk remitt
+chown -Rf www-data:www-data freemed
+( cd /etc/apache2/conf.d; ln -s /usr/share/freemed/doc/freemed.apache.conf . )
+```
+ * Build translations for FreeMED 0.9.x+ (only needs to be done for Dojo frontend)
+```
+( cd /usr/share/freemed/locale; sudo make )
+```
+ * Enable PHP5 for Apache 2.x
+```
+/usr/sbin/a2enmod php5
+```
+ * Restart Apache
+```
+/etc/init.d/apache2 restart
+```
+ * As a regular user (not root) type:
+```
+mysql -uroot
+```
+ * When you get to the MySQL prompt, type:
+```
+mysql> CREATE DATABASE IF NOT EXISTS freemed;
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+mysql> GRANT ALL ON freemed.* TO arbitrary_user_name@localhost IDENTIFIED BY 'your_database_password' WITH GRANT OPTION;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> GRANT SUPER ON *.* TO arbitrary_user_name@localhost;
+Query OK, 0 rows affected (0.03 sec)
+ 
+mysql> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.03 sec)
+ 
+mysql> exit
+```
+ * **For FreeMED 0.8.x:**
+ * Now configure FreeMED to use those
+```
+cd /usr/share/freemed
+vi lib/settings.php
+```
+ * Change
+```
+define ('DB_USER', "root");
+```
+to
+```
+define ('DB_USER', "user you set in GRANT");
+```
+and change
+```
+define ('DB_PASSWORD', ""); 
+```
+to
+```
+define ('DB_PASSWORD', "password you set in GRANT"); 
+```
+ * **For FreeMED 0.9.x:**
+ * Run
+```
+./scripts/install.php
+```
+from the FreeMED install directory.
+ * **Common installation procedure:**
+ * Browse to the localhost:
+```
+lynx http://localhost/freemed/
+```
+ * Enter the mysql password and choose the FreeMED admin password and verify it.
+
+## Installing the mmcache
+
+Without the memory map cache, FreeMED can be very slow when a large number of users are working on it. You can use eaccelerator (instructions below), or install the ```php5-xcache``` package, which does much of the same thing, except that it is maintained by a Debian package.
+
+**If you get an error like "Cannot access protected property", you are using an old version of eaccelerator, which won't work with FreeMED. Use the latest bleeding edge version or patched version, following the instructions below.**
+
+ * As a regular user:
+```
+sudo apt-get -y install php5-dev re2c
+wget -c http://bart.eaccelerator.net/source/0.9.6.1/eaccelerator-0.9.6.1.tar.bz2
+tar jxvf eaccelerator-0.9.6.1.tar.bz2
+cd eaccelerator-0.9.6.1
+phpize5 && ./configure --with-eaccelerator-userid=www-data && make all
+D=$( sudo make install | grep Install | cut -d/ -f5 )
+perl -pi -e 's/httpd/apache2/' eaccelerator.ini
+perl -pi -e "s/php4/php5\/$D/" eaccelerator.ini
+sudo cp -v eaccelerator.ini /etc/php5/apache2/conf.d/
+sudo /etc/init.d/apache2 reload
+```
+
+## rlib Build and Install
+
+**rlib** is the reporting engine used for complex reporting. It is not available currently in the Debian repository. The upstream version is available from http://rlib.sicompos.com/
+
+_It needs to be patched with the patch attached to this page to appropriately support stored procedure results._
+
+Build and install with:
+```
+sudo apt-get -y install libmysqlclient15-dev php5-dev libxml2-dev libglib2.0-dev libgd-dev pkg-config
+wget -c http://downloads.sourceforge.net/rlib/rlib-1.3.7.tar.gz
+wget -c 'http://sourceforge.net/tracker/download.php?group_id=88448&atid=586720&file_id=249569&aid=1813010' -O rlib-1.3.7-storedprocedure.diff
+tar zxvf rlib-1.3.7.tar.gz
+cd rlib-1.3.7
+patch -p1 < ../rlib-1.3.7-storedprocedure.diff
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-python
+make all && sudo make install
+```
+
+''Please note that it may need to be rebuilt upon upgrade of your version of PHP.''
+
+## gsdjvu Build and Install
+
+**gsdjvu** is the specialized version of Ghostscript which djvulibre requires to be able to perform separations. Without it, it is not possible to encode Djvu pages with any kind of efficiency. Due to its strange terms of licensing, we cannot bundle or prepackage it, but instead provide an installation script to build and install it.
+
+```
+sudo apt-get install build-essential libjpeg62-dev libpng12-dev zlib1g-dev
+sudo /usr/share/freemed/scripts/build_gsdjvu.sh
+```
+
+The **djvudigital** wrapper script used to be included in djvulibre-bin, but is not for some reason. You can install it from the **FreeMED** scripts directory once gsdjvu is installed:
+
+```
+sudo cp -v scripts/fax_import/djvudigital /usr/bin/
+sudo chmod a+x /usr/bin/djvudigital
+```
+
+## Building GWT Interface
+
+For version 0.9.x and above, the GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
+
+```
+sudo apt-get install openjdk-6-jdk openjdk-6-jre ant
+sudo mkdir -p /opt
+( cd /opt ; \
+  sudo wget -c http://google-web-toolkit.googlecode.com/files/gwt-2.0.0.zip ; \
+  sudo unzip gwt-2.0.0.zip ; \
+  sudo ln -s gwt-2.0.0 gwt )
+cd ui/gwt && ant gwtc
+```
+
+## Enabling Apache2 + SSL Support
+
+See documentation at : [wiki:Apache2ModSsl]
+
+## Using CD/RW Backup Module
+
+sudo access needs to be granted to the cdrecord binary, otherwise www-data doesn't have permission to read the drive information for cdrecord.
+
+Add the following to the **/etc/sudoers** file:
+```
+%www-data    ALL=NOPASSWD:/usr/bin/cdrecord
+```
