@@ -28,16 +28,12 @@ apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
 apt-get remove php5-suhosin
 
 cd /usr/share/
-##### For FreeMED 0.8.x
-svn co http://svn.freemedsoftware.org/freemed/branches/0.8.x freemed
-##### For FreeMED 0.9.x
-svn co http://svn.freemedsoftware.org/freemed/trunk freemed
-##### Common installation procedure continues
+git clone git://github.com/freemed/freemed.git
 svn co http://svn.freemedsoftware.org/remitt/trunk remitt
 chown -Rf www-data:www-data freemed
 ( cd /etc/apache2/conf.d; ln -s /usr/share/freemed/doc/freemed.apache.conf . )
 ```
- * Build translations for FreeMED 0.9.x+ (only needs to be done for Dojo frontend)
+ * Build translations for FreeMED 0.9.x+:
 ```
 ( cd /usr/share/freemed/locale; sudo make )
 ```
@@ -165,13 +161,8 @@ sudo chmod a+x /usr/bin/djvudigital
 For version 0.9.x and above, the GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
 
 ```
-sudo apt-get install openjdk-6-jdk openjdk-6-jre ant
-sudo mkdir -p /opt
-( cd /opt ; \
-  sudo wget -c http://google-web-toolkit.googlecode.com/files/gwt-2.0.0.zip ; \
-  sudo unzip gwt-2.0.0.zip ; \
-  sudo ln -s gwt-2.0.0 gwt )
-cd ui/gwt && ant gwtc
+sudo apt-get install openjdk-6-jdk maven2
+cd ui/gwt && mvn compile
 ```
 
 ## Enabling Apache2 + SSL Support
