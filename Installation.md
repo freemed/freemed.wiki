@@ -29,7 +29,7 @@ apt-get remove php5-suhosin
 
 cd /usr/share/
 git clone git://github.com/freemed/freemed.git
-svn co http://svn.freemedsoftware.org/remitt/trunk remitt
+git clone git://github.com/freemed/remitt.git
 chown -Rf www-data:www-data freemed
 ( cd /etc/apache2/conf.d; ln -s /usr/share/freemed/doc/freemed.apache.conf . )
 ```
