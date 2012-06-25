@@ -167,7 +167,7 @@ cd ui/gwt && mvn compile
 
 ## Enabling Apache2 + SSL Support
 
-See documentation at : [wiki:Apache2ModSsl]
+See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/freemed/wiki/Setting-up-Apache---mod_ssl)
 
 ## Using CD/RW Backup Module
 
