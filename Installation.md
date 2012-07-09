@@ -25,7 +25,7 @@ apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
         texinfo openjdk-6-jdk ant msttcorefonts
 
 ##### Remove Suhosin -- if you don't do this, don't complain that stuff breaks ...
-apt-get remove php5-suhosin
+apt-get --purge remove php5-suhosin
 
 cd /usr/share/
 git clone git://github.com/freemed/freemed.git
