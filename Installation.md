@@ -92,7 +92,8 @@ define ('DB_PASSWORD', "password you set in GRANT");
 ```
 ./scripts/install.php
 sudo apt-get install openjdk-6-jdk maven2
-cd ui/gwt && ./lib/install-deps.sh && mvn
+mkdir -p data/cache && chown www-data data/cache -Rf
+cd ui/gwt && make
 ```
 from the FreeMED install directory.
  * **Common installation procedure:**
