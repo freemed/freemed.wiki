@@ -91,6 +91,8 @@ define ('DB_PASSWORD', "password you set in GRANT");
  * Run
 ```
 ./scripts/install.php
+sudo apt-get install openjdk-6-jdk maven2
+cd ui/gwt && mvn compile
 ```
 from the FreeMED install directory.
  * **Common installation procedure:**
@@ -159,11 +161,6 @@ sudo chmod a+x /usr/bin/djvudigital
 ## Building GWT Interface
 
 For version 0.9.x and above, the GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
-
-```
-sudo apt-get install openjdk-6-jdk maven2
-cd ui/gwt && mvn compile
-```
 
 ## Enabling Apache2 + SSL Support
 
