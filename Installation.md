@@ -1,5 +1,24 @@
 This installation procedure documentation assumes intended installation of the 0.8.x and 0.9.x series of FreeMED on Debian "6", and assumes a working base install of the Debian "6" distribution.
 
+Become root with the following command:
+```
+su
+```
+and enter your password.
+
+Now enter:
+```
+visudo
+```
+Add the following line to the end of the file:
+
+your_username_on_your_Debian_installation ALL=(ALL) NOPASSWD: ALL
+
+To save these changes, click on CTRL-O  (that is the letter O)
+and save it to the /etc/sudoers file. (not the /etc/sudoers.tmp file)  It will tell you that the file
+exists.  Click to overwrite it.
+Click on CTRL-X to exit
+
 ## Lock down access to RSA/DSA keys
 
  * SSH into the box as a normal user, then use sudo to do the following:
