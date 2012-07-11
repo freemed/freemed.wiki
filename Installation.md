@@ -38,6 +38,7 @@ sudo killall -HUP sshd
 
  * Get basic FreeMED dependencies
 ```
+sudo -s
 apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
         apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
         djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
