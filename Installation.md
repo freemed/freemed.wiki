@@ -12,7 +12,9 @@ visudo
 ```
 Add the following line to the end of the file:
 
+```
 your_username_on_your_Debian_installation ALL=(ALL) NOPASSWD: ALL
+```
 
 To save these changes, click on CTRL-O  (that is the letter O)
 and save it to the /etc/sudoers file. (not the /etc/sudoers.tmp file)  It will tell you that the file
