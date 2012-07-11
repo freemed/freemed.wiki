@@ -1,4 +1,4 @@
-This installation procedure documentation assumes intended installation of the 0.8.x and 0.9.x series of FreeMED on Debian "testing", and assumes a working base install of the Debian "testing" distribution.
+This installation procedure documentation assumes intended installation of the 0.8.x and 0.9.x series of FreeMED on Debian "6", and assumes a working base install of the Debian "6" distribution.
 
 ## Lock down access to RSA/DSA keys
 
@@ -20,9 +20,12 @@ sudo killall -HUP sshd
 apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
         apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
         djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
-        cupsys cupsys-client gs-common php5-cgi php5-gd php5-curl \
+        cups-common cups-client gs-common php5-cgi php5-gd php5-curl \
         xpdf-utils bzip2 pdfjam php5-cli gs dcmtk gettext \
         texinfo openjdk-6-jdk ant msttcorefonts
+
+During the configuration of these downloaded files, you will be asked to set a root password for mysql on
+three occasions.  Leave the password blank at these times.
 
 ##### Remove Suhosin -- if you don't do this, don't complain that stuff breaks ...
 apt-get --purge remove php5-suhosin
