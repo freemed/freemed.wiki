@@ -133,9 +133,9 @@ cd ui/gwt && make
 ```
 from the FreeMED install directory.
  * **Common installation procedure:**
- * Browse to the localhost:
+ * Browse to localhost with your browser:
 ```
-lynx http://localhost/freemed/
+http://localhost/freemed/
 ```
  * Enter the mysql password and choose the FreeMED admin password and verify it.
 
