@@ -36,7 +36,9 @@ sudo killall -HUP sshd
 
 ## Install Debian packages for FreeMED
 
- * Get basic FreeMED dependencies
+ * Get basic FreeMED dependencies.
+ * Make sure that you have adequate memory to install the dependencies.  If you do not have adequate memory
+available the configuration of the downloaded dependencies will fail.
 ```
 sudo -s
 apt-get update
