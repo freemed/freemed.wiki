@@ -116,6 +116,8 @@ define ('DB_PASSWORD', "password you set in GRANT");
  * **For FreeMED 0.9.x:**
  * Run
 ```
+sudo -s
+cd /usr/share/freemed/
 ./scripts/configure-settings.php
 ./scripts/install.php
 sudo apt-get install openjdk-6-jdk maven2
