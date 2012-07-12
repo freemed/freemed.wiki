@@ -191,6 +191,7 @@ sudo /usr/share/freemed/scripts/build_gsdjvu.sh
 The **djvudigital** wrapper script used to be included in djvulibre-bin, but is not for some reason. You can install it from the **FreeMED** scripts directory once gsdjvu is installed:
 
 ```
+cd /usr/share/freemed/
 sudo cp -v scripts/fax_import/djvudigital /usr/bin/
 sudo chmod a+x /usr/bin/djvudigital
 ```
