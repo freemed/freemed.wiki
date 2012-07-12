@@ -210,7 +210,7 @@ sudo access needs to be granted to the cdrecord binary, otherwise www-data doesn
 
 Edit the **/etc/sudoers** file:
 ```
-vi /etc/sudoers
+sudo vi /etc/sudoers
 ```
 Add the following to the **/etc/sudoers** file:
 ```
