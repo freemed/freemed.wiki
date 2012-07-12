@@ -39,12 +39,13 @@ sudo killall -HUP sshd
  * Get basic FreeMED dependencies
 ```
 sudo -s
+apt-get update
 apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
         apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
         djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
         cups-common cups-client gs-common php5-cgi php5-gd php5-curl \
         xpdf-utils bzip2 pdfjam php5-cli gs dcmtk gettext \
-        texinfo openjdk-6-jdk ant msttcorefonts
+        texinfo openjdk-6-jdk ant msttcorefonts make
 
 During the configuration of these downloaded files, you will be asked to set a root password for mysql on
 three occasions.  Leave the password blank at these times.
