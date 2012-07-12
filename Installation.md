@@ -119,6 +119,7 @@ define ('DB_PASSWORD', "password you set in GRANT");
  * Run
 ```
 sudo -s
+sudo apt-get install openjdk-6-jdk maven2
 cd /usr/share/freemed/
 ./scripts/configure-settings.php
 (When you run this script it will ask you for your FreeMED Installation name.  The name can be anything
@@ -126,7 +127,6 @@ that you wish to display.  The name can be more than one word and there can be e
 words.
 You will also be asked for the mysql host name.  Typically this is 127.0.0.1)
 ./scripts/install.php
-sudo apt-get install openjdk-6-jdk maven2
 mkdir -p data/cache && chown www-data data/cache -Rf
 cd ui/gwt && make
 ```
