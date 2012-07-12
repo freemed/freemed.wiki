@@ -148,7 +148,7 @@ Without the memory map cache, FreeMED can be very slow when a large number of us
  * As a regular user:
 ```
 sudo apt-get -y install php5-dev re2c
-wget -c http://bart.eaccelerator.net/source/0.9.6.1/eaccelerator-0.9.6.1.tar.bz2
+wget -c http://www.debiantutorials.com/static/eaccelerator-0.9.6.1.tar.bz2
 tar jxvf eaccelerator-0.9.6.1.tar.bz2
 cd eaccelerator-0.9.6.1
 phpize5 && ./configure --with-eaccelerator-userid=www-data && make all
