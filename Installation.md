@@ -208,6 +208,10 @@ See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/
 
 sudo access needs to be granted to the cdrecord binary, otherwise www-data doesn't have permission to read the drive information for cdrecord.
 
+Edit the **/etc/sudoers** file:
+```
+vi /etc/sudoers
+```
 Add the following to the **/etc/sudoers** file:
 ```
 %www-data    ALL=NOPASSWD:/usr/bin/cdrecord
