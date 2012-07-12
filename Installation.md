@@ -167,7 +167,7 @@ _It needs to be patched with the patch attached to this page to appropriately su
 
 Build and install with:
 ```
-sudo apt-get -y install libmysqlclient15-dev php5-dev libxml2-dev libglib2.0-dev libgd-dev pkg-config
+sudo apt-get -y install libmysqlclient15-dev php5-dev libxml2-dev libglib2.0-dev pkg-config libgd-noxpm-dev
 wget -c http://downloads.sourceforge.net/rlib/rlib-1.3.7.tar.gz
 wget -c 'http://sourceforge.net/tracker/download.php?group_id=88448&atid=586720&file_id=249569&aid=1813010' -O rlib-1.3.7-storedprocedure.diff
 tar zxvf rlib-1.3.7.tar.gz
