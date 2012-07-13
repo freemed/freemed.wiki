@@ -182,9 +182,9 @@ cd /usr/share/freemed/
 sudo cp -v scripts/fax_import/djvudigital /usr/bin/
 sudo chmod a+x /usr/bin/djvudigital
 ```
-## Lock down access to RSA/DSA keys
+## Allow ssh access to your FreeMED server only with RSA/DSA keys.  No password login.
 
- * SSH into the box as a normal user, then use sudo to do the following:
+ * SSH into the FreeMED server as a normal user, then use sudo to do the following:
  * Lock down access by SSH to only work via RSA/DSA key, by setting the following lines in /etc/ssh/sshd_config:
 ```
 RSAAuthentication yes
