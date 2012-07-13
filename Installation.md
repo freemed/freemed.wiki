@@ -195,10 +195,6 @@ PasswordAuthentication no
 sudo killall -HUP sshd
 ```
 
-## Building GWT Interface
-
-For version 0.9.x and above, the GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
-
 ## Enabling Apache2 + SSL Support
 
 See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/freemed/wiki/Setting-up-Apache---mod_ssl)
@@ -215,3 +211,7 @@ Add the following to the **/etc/sudoers** file:
 ```
 %www-data    ALL=NOPASSWD:/usr/bin/cdrecord
 ```
+
+## Building GWT Interface
+
+For version 0.9.x and above, the GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
