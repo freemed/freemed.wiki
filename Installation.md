@@ -21,19 +21,6 @@ and save it to the /etc/sudoers file. (not the /etc/sudoers.tmp file)  It will t
 exists.  Click to overwrite it.
 Click on CTRL-X to exit
 
-## Lock down access to RSA/DSA keys
-
- * SSH into the box as a normal user, then use sudo to do the following:
- * Lock down access by SSH to only work via RSA/DSA key, by setting the following lines in /etc/ssh/sshd_config:
-```
-RSAAuthentication yes
-PasswordAuthentication no
-```
- * Reload the sshd server configuration by issuing:
-```
-sudo killall -HUP sshd
-```
-
 ## Install Debian packages for FreeMED
 
  * Get basic FreeMED dependencies.
@@ -194,6 +181,18 @@ The **djvudigital** wrapper script used to be included in djvulibre-bin, but is 
 cd /usr/share/freemed/
 sudo cp -v scripts/fax_import/djvudigital /usr/bin/
 sudo chmod a+x /usr/bin/djvudigital
+```
+## Lock down access to RSA/DSA keys
+
+ * SSH into the box as a normal user, then use sudo to do the following:
+ * Lock down access by SSH to only work via RSA/DSA key, by setting the following lines in /etc/ssh/sshd_config:
+```
+RSAAuthentication yes
+PasswordAuthentication no
+```
+ * Reload the sshd server configuration by issuing:
+```
+sudo killall -HUP sshd
 ```
 
 ## Building GWT Interface
