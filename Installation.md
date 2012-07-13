@@ -195,10 +195,6 @@ PasswordAuthentication no
 sudo killall -HUP sshd
 ```
 
-## Enabling Apache2 + SSL Support
-
-See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/freemed/wiki/Setting-up-Apache---mod_ssl)
-
 ## Using CD/RW Backup Module
 
 sudo access needs to be granted to the cdrecord binary, otherwise www-data doesn't have permission to read the drive information for cdrecord.
@@ -211,6 +207,10 @@ Add the following to the **/etc/sudoers** file:
 ```
 %www-data    ALL=NOPASSWD:/usr/bin/cdrecord
 ```
+
+## Enabling Apache2 + SSL Support
+
+See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/freemed/wiki/Setting-up-Apache---mod_ssl)
 
 ## Building GWT Interface
 
