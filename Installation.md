@@ -196,9 +196,13 @@ sudo chmod a+x /usr/bin/djvudigital
  * Lock down access by SSH to only work via RSA/DSA key, by editing the /etc/ssh/sshd_config file:
 ```
 sudo vi /etc/ssh/sshd_config
-edit this file so that it contains:
-RSAAuthentication yes
-PasswordAuthentication no
+
+```
+ * Edit this file so that it contains:
+```
+   RSAAuthentication yes
+   PasswordAuthentication no
+
 ```
  * Reload the sshd server configuration by issuing:
 ```
