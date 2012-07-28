@@ -57,6 +57,7 @@ chown -Rf www-data:www-data freemed
 ```
 /usr/sbin/a2enmod php5
 ```
+ * In recent version of MySQL, "LOAD DATA INFILE" is disabled by default. Edit your ```/etc/mysql/my.cnf``` file and add ```local-infile``` to the ```[mysql]``` and ```[mysqld]``` sections.
  * Restart Apache
 ```
 /etc/init.d/apache2 restart
