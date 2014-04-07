@@ -1,5 +1,11 @@
 This installation procedure documentation assumes intended installation of the 0.9.x series of FreeMED on Debian "6", and assumes a working base install of the Debian "6" distribution.
 
+***
+
+> **_Note: For those adventurous types, there's a [Docker](http://docker.io) image repository for FreeMED located at [https://github.com/freemed/freemed-docker](https://github.com/freemed/freemed-docker)_**
+
+***
+
 Become root with the following command:
 ```
 su
