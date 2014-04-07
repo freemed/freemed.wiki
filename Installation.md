@@ -1,4 +1,4 @@
-This installation procedure documentation assumes intended installation of the 0.8.x and 0.9.x series of FreeMED on Debian "6", and assumes a working base install of the Debian "6" distribution.
+This installation procedure documentation assumes intended installation of the 0.9.x series of FreeMED on Debian "6", and assumes a working base install of the Debian "6" distribution.
 
 Become root with the following command:
 ```
@@ -49,7 +49,7 @@ git clone git://github.com/freemed/remitt.git
 chown -Rf www-data:www-data freemed
 ( cd /etc/apache2/conf.d; ln -s /usr/share/freemed/doc/freemed.apache.conf . )
 ```
- * Build translations for FreeMED 0.9.x+:
+ * Build translations :
 ```
 ( cd /usr/share/freemed/locale; sudo make )
 ```
@@ -82,29 +82,6 @@ Query OK, 0 rows affected (0.03 sec)
  
 mysql> exit
 ```
- * **For FreeMED 0.8.x:**
- * Now configure FreeMED to use those
-```
-cd /usr/share/freemed
-vi lib/settings.php
-```
- * Change
-```
-define ('DB_USER', "root");
-```
-to
-```
-define ('DB_USER', "user you set in GRANT");
-```
-and change
-```
-define ('DB_PASSWORD', ""); 
-```
-to
-```
-define ('DB_PASSWORD', "password you set in GRANT"); 
-```
- * **For FreeMED 0.9.x:**
  * Run
 ```
 sudo -s
@@ -120,12 +97,11 @@ mkdir -p data/cache && chown www-data data/cache -Rf
 cd ui/gwt && make
 ```
 from the FreeMED install directory.
- * **Common installation procedure:**
  * Browse to localhost with your browser:
 ```
 http://localhost/freemed/
 ```
- * Enter the mysql password and choose the FreeMED admin password and verify it.
+ * Enter the administrator username and password.
 
 ## Installing the mmcache
 
@@ -229,4 +205,4 @@ See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/
 
 ## Building GWT Interface
 
-For version 0.9.x and above, the GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
+The GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
