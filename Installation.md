@@ -1,4 +1,4 @@
-This installation procedure documentation assumes intended installation of the 0.9.x series of FreeMED on Debian "6", and assumes a working base install of the Debian "6" distribution.
+This installation procedure documentation assumes intended installation of the 0.9.x series of FreeMED on Debian "7", and assumes a working base install of the Debian "7" distribution.
 
 ***
 
@@ -30,25 +30,27 @@ Click on CTRL-X to exit
 ## Install Debian packages for FreeMED
 
  * Get basic FreeMED dependencies.
+ * Make sure that `contrib non-free` is added to your apt sources in `/etc/apt/sources.list`
  * Make sure that you have adequate RAM to install the dependencies.  If you do not have adequate RAM
 available, the configuration of the downloaded dependencies will fail. You will need more that 356 MB of
 RAM.
 ```
 sudo -s
+# Install debian packages
 apt-get update
-apt-get -y install subversion mysql-{client,server}-5.1 php5-mysql \
+apt-get -y install git mysql-{client,server}-5.5 php5-mysql \
         apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
         djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
-        cups-common cups-client gs-common php5-cgi php5-gd php5-curl \
-        xpdf-utils bzip2 pdfjam php5-cli gs dcmtk gettext \
-        texinfo openjdk-6-jdk ant msttcorefonts make
+        cups-common cups-client openjdk-6-jdk php5-cgi php5-gd php5-curl \
+        poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext \
+        texinfo ant msttcorefonts make
+# Install gradle
+( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-2.2.1-bin.zip ; unzip gradle-2.2.1-bin.zip )
+```
 
-During the configuration of these downloaded files, you will be asked to set a root password for mysql on
-three occasions.  Leave the password blank at these times.
+During the configuration of these downloaded files, you will be asked to set a root password for mysql on three occasions.  Leave the password blank at these times.
 
-##### Remove Suhosin -- if you don't do this, don't complain that stuff breaks ...
-apt-get --purge remove php5-suhosin
-
+```
 cd /usr/share/
 git clone git://github.com/freemed/freemed.git
 git clone git://github.com/freemed/remitt.git
@@ -212,3 +214,10 @@ See documentation at : [Setting up Apache + mod_ssl](https://github.com/freemed/
 ## Building GWT Interface
 
 The GWT interface has to be built if the **FreeMED** copy is from Subversion, as the compiled pieces are not in Subversion.
+
+## Building REMITT
+
+```
+cd /usr/share/remitt
+/usr/lib/gradle-2.2.1/bin/gradle war
+```
