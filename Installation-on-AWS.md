@@ -10,7 +10,7 @@ As root:
 
 ```
 apt-get update
-apt-get -y install git mysql-client-5.5 php5-mysql apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl djvulibre-bin netpbm graphicsmagick-imagemagick-compat cups-common cups-client openjdk-6-jdk php5-cgi php5-gd php5-curl poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext texinfo ant make unzip maven2
+apt-get -y install git mysql-client-5.5 php5-mysql apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl djvulibre-bin netpbm graphicsmagick-imagemagick-compat cups-common cups-client openjdk-6-jdk php5-cgi php5-gd php5-curl poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext texinfo ant make unzip maven2 php5-dev re2c
 ( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-2.2.1-bin.zip ; unzip gradle-2.2.1-bin.zip )
 ```
 
@@ -27,6 +27,16 @@ chown -Rf www-data:www-data freemed
 ( cd /usr/share/freemed/locale; make )
 /usr/sbin/a2enmod php5
 
+# Set up cache
+cd
+git clone https://github.com/NewEraCracker/eaccelerator
+cd eaccelerator
+phpize5 && ./configure --with-eaccelerator-userid=www-data && make all
+D=$( make install | grep Install | cut -d/ -f5 )
+perl -pi -e 's/httpd/apache2/' eaccelerator.ini
+perl -pi -e "s/php4/php5\/$D/" eaccelerator.ini
+cp -v eaccelerator.ini /etc/php5/apache2/conf.d/
+/etc/init.d/apache2 reload
 
 cd /usr/share/freemed/
 ./scripts/configure-settings.php
