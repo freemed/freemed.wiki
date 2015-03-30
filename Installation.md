@@ -140,7 +140,7 @@ Build and install with:
 ```
 sudo apt-get -y install libmysqlclient15-dev php5-dev libxml2-dev libglib2.0-dev pkg-config libgd2-noxpm-dev
 wget -c http://downloads.sourceforge.net/rlib/rlib-1.3.7.tar.gz
-wget -c --no-check-certificate https://raw.github.com/gist/4035502/e2ce39da942ca5aee36d06c801b0933424889db0/rlib-1.3.7-storedprocedure.diff -O rlib-1.3.7-storedprocedure.diff
+wget -c --no-check-certificate https://gist.githubusercontent.com/jbuchbinder/4035502/raw/e2ce39da942ca5aee36d06c801b0933424889db0/rlib-1.3.7-storedprocedure.diff -O rlib-1.3.7-storedprocedure.diff
 tar zxvf rlib-1.3.7.tar.gz
 cd rlib-1.3.7
 patch -p1 < ../rlib-1.3.7-storedprocedure.diff
