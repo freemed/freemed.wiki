@@ -27,6 +27,10 @@ chown -Rf www-data:www-data freemed
 ( cd /usr/share/freemed/locale; make )
 /usr/sbin/a2enmod php5
 
+# Set up my.cnf file for import
+echo '[mysql]' >> /etc/my.cnf
+echo 'local-infile' >> /etc/my.cnf
+
 # Set up cache
 cd
 git clone https://github.com/NewEraCracker/eaccelerator
