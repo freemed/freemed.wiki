@@ -15,11 +15,13 @@ You will see a message that the file can’t be previewed. Just click on the blu
 11. Put the mouse over the black field in the opened image and left click
 12. Log into the image with User: eswaran and Password: arumugam
 13. Once you are logged into the image, type: ```sudo -s```
-14. Now type ```ifconfig```
-15. You will now see in the ‘eth0’ section: ```inet addr: 192.168.1.11```                                                                                                 This number will probably be different in your system
-16. To return to your Operating System after having been working in the Debian image, click on the Ctrl-Alt keys together
-16. In your Operating System, open a browser and navigate to: http://192.168.1.11/freemed  (be sure use the number you see in step 15)
-16. Log into freemed with User: root and Password: MoonShot11
-17. Remember that you are the root administrator and can destroy FreeMED functionality.  Learn about adding users with limited access permissions.
-19. To close the  VMware image, put you mouse over the black screen in the image and then type: ```sudo shutdown -h now```
-20. Post questions at https://groups.google.com/forum/#!forum/freemed-support
+14. Now type: ```cd /usr/share/freemed```
+15. Then type: ```git pull``` to add any updates to FreeMED since the image was created
+16. Now type ```ifconfig```
+17. You will now see in the ‘eth0’ section: ```inet addr: 192.168.1.11```                                                                                                 This number will probably be different in your system
+18. To return to your Operating System after having been working in the Debian image, click on the Ctrl-Alt keys together
+19. In your Operating System, open a browser and navigate to: http://192.168.1.11/freemed  (be sure use the number you see in step 15)
+20. Log into freemed with User: root and Password: MoonShot11
+21. Remember that you are the root administrator and can destroy FreeMED functionality.  Learn about adding users with limited access permissions.
+22. To close the  VMware image, put you mouse over the black screen in the image and then type: ```sudo shutdown -h now```
+23. Post questions at https://groups.google.com/forum/#!forum/freemed-support
