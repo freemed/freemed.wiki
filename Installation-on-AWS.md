@@ -6,11 +6,13 @@
 
 ### Prerequisites
 
+*Remember to add "contrib" to the groups in ```/etc/apt/sources.list```, otherwise certain packages will not install.*
+
 As root:
 
 ```
 apt-get update
-apt-get -y install git mysql-client-5.5 php5-mysql apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl djvulibre-bin netpbm graphicsmagick-imagemagick-compat cups-common cups-client openjdk-6-jdk php5-cgi php5-gd php5-curl poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext texinfo ant make unzip maven2 php5-dev re2c
+apt-get -y install git mysql-client-5.5 php5-mysql apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl djvulibre-bin netpbm graphicsmagick-imagemagick-compat cups-common cups-client openjdk-6-jdk php5-cgi php5-gd php5-curl poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext texinfo ant make unzip maven2 php5-dev re2c msttcorefonts
 ( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-2.2.1-bin.zip ; unzip gradle-2.2.1-bin.zip )
 ```
 
