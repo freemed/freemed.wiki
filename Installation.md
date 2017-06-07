@@ -41,11 +41,11 @@ apt-get update
 apt-get -y install git mysql-{client,server}-5.6 php5-mysql \
         apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
         djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
-        cups-common cups-client openjdk-6-jdk php5-cgi php5-gd php5-curl \
+        cups-common cups-client oracle-java8-installer php5-cgi php5-gd php5-curl \
         poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext \
         texinfo ant ttf-mscorefonts-installer make
 # Install gradle
-( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-2.2.1-bin.zip ; unzip gradle-2.2.1-bin.zip )
+( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-3.5-bin.zip ; unzip gradle-3.5-bin.zip )
 ```
 
 During the configuration of these downloaded files, you will be asked to set a root password for mysql on three occasions.  Leave the password blank at these times.
@@ -93,7 +93,7 @@ mysql> exit
  * Run
 ```
 sudo -s
-sudo apt-get install openjdk-6-jdk maven2
+sudo apt-get install maven
 cd /usr/share/freemed/
 ./scripts/configure-settings.php
 (When you run this script it will ask you for your FreeMED Installation name.  The name can be anything
