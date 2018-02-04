@@ -1,4 +1,4 @@
-This installation procedure documentation assumes intended installation of the 0.9.x series of FreeMED on Debian "7", and assumes a working base install of the Debian "7" distribution.
+This installation procedure documentation assumes intended installation of the 0.9.x series of FreeMED on Debian "9", and assumes a working base install of the Debian "9" distribution.
 
 ***
 
@@ -38,14 +38,14 @@ RAM.
 sudo -s
 # Install debian packages
 apt-get update
-apt-get -y install git mysql-{client,server}-5.6 php5-mysql \
-        apache2 libapache2-mod-php5 libxml-parser-perl libtext-iconv-perl \
+apt-get -y install git mysql-{client,server}-5.7 php7.1-mysql \
+        apache2 libapache2-mod-php7.1 libxml-parser-perl libtext-iconv-perl \
         djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
-        cups-common cups-client oracle-java8-installer php5-cgi php5-gd php5-curl \
-        poppler-utils bzip2 pdfjam php5-cli ghostscript dcmtk gettext \
+        cups-common cups-client oracle-java9-installer php7.1-cgi php7.1-gd php7.1-curl \
+        poppler-utils bzip2  php7.1-cli ghostscript dcmtk gettext \
         texinfo ant ttf-mscorefonts-installer make
 # Install gradle
-( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-3.5-bin.zip ; unzip gradle-3.5-bin.zip )
+( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-4.5-bin.zip ; unzip gradle-4.5-bin.zip )
 ```
 
 During the configuration of these downloaded files, you will be asked to set a root password for mysql on three occasions.  Leave the password blank at these times.
@@ -61,9 +61,9 @@ chown -Rf www-data:www-data freemed
 ```
 ( cd /usr/share/freemed/locale; sudo make )
 ```
- * Enable PHP5 for Apache 2.x
+ * Enable PHP7.1 for Apache 2.x
 ```
-/usr/sbin/a2enmod php5
+/usr/sbin/a2enmod php7.1
 ```
  * In recent version of MySQL, "LOAD DATA INFILE" is disabled by default. Edit your ```/etc/mysql/my.cnf``` file and add ```local-infile``` to the ```[mysql]``` and ```[mysqld]``` sections.
  * Restart Apache
