@@ -36,14 +36,11 @@ available, the configuration of the downloaded dependencies will fail. You will 
 RAM.
 ```
 sudo -s
+
 # Install debian packages
-apt-get update
-apt-get -y install git mysql-{client,server}-5.7 php7.1-mysql \
-        apache2 libapache2-mod-php7.1 libxml-parser-perl libtext-iconv-perl \
-        djvulibre-bin netpbm graphicsmagick-imagemagick-compat \
-        cups-common cups-client oracle-java9-installer php7.1-cgi php7.1-gd php7.1-curl \
-        poppler-utils bzip2  php7.1-cli ghostscript dcmtk gettext \
-        texinfo ant ttf-mscorefonts-installer make
+apt update
+apt -y install mysql-server mysql-client apache2 git php php-apcu php-cgi php-curl php-gd php-json php-mbstring php-mysql php-pear php-soap php-xml libapache2-mod-php8.3 graphicsmagick-imagemagick-compat texlive-latex-base dcmtk djvulibre-bin texinfo ant make
+
 # Install gradle
 ( cd /usr/lib ; wget -c https://services.gradle.org/distributions/gradle-4.5-bin.zip ; unzip gradle-4.5-bin.zip )
 ```
@@ -79,7 +76,10 @@ mysql -uroot
 mysql> CREATE DATABASE IF NOT EXISTS freemed;
 Query OK, 0 rows affected, 1 warning (0.00 sec)
 
-mysql> GRANT ALL ON freemed.* TO arbitrary_user_name@localhost IDENTIFIED BY 'your_database_password' WITH GRANT OPTION;
+mysql> CREATE USER arbitrary_user_name@localhost IDENTIFIED BY 'your_database_password';
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> GRANT ALL ON freemed.* TO arbitrary_user_name@localhost WITH GRANT OPTION;
 Query OK, 0 rows affected (0.03 sec)
 
 mysql> GRANT SUPER ON *.* TO arbitrary_user_name@localhost;
@@ -111,9 +111,9 @@ http://localhost/freemed/
 ```
  * Enter the administrator username and password.
 
-## Installing the mmcache
+## Installing the mmcache (deprecated)
 
-Without the memory map cache, FreeMED can be very slow when a large number of users are working on it. You can use eaccelerator (instructions below), or install the ```php5-xcache``` package, which does much of the same thing, except that it is maintained by a Debian package.
+Without the memory map cache, FreeMED can be very slow when a large number of users are working on it. You can use eaccelerator (instructions below), or install the ```php-xcache``` package, which does much of the same thing, except that it is maintained by a Debian package.
 
 **If you get an error like "Cannot access protected property", you are using an old version of eaccelerator, which won't work with FreeMED. Use the latest bleeding edge version or patched version, following the instructions below.**
 
@@ -130,7 +130,7 @@ sudo cp -v eaccelerator.ini /etc/php5/apache2/conf.d/
 sudo /etc/init.d/apache2 reload
 ```
 
-## rlib Build and Install
+## rlib Build and Install (deprecated)
 
 **rlib** is a reporting engine used for complex reporting. Many of the reports based on it have been phased out in favor of the JasperReports engine, but this information is provided for those who still wish to use that reporting format. It is not available currently in the Debian repository. The upstream version is available from http://rlib.sicompos.com/
 
@@ -155,7 +155,7 @@ make all && sudo make install
 **gsdjvu** is the specialized version of Ghostscript which djvulibre requires to be able to perform separations. Without it, it is not possible to encode Djvu pages with any kind of efficiency. Due to its strange terms of licensing, we cannot bundle or prepackage it, but instead provide an installation script to build and install it.
 
 ```
-sudo apt-get install build-essential libjpeg62-dev libpng12-dev zlib1g-dev
+sudo apt install build-essential zlib1g-dev libpng-dev libjpeg-dev
 sudo /usr/share/freemed/scripts/build_gsdjvu.sh
 ```
 
